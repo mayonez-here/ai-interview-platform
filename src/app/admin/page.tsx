@@ -103,7 +103,7 @@ export default function AdminPage() {
       <div className="flex flex-col min-h-full">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#a3711a]" />
         </div>
       </div>
     );
@@ -113,7 +113,7 @@ export default function AdminPage() {
     <div className="flex flex-col min-h-full">
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-4 py-10 space-y-10">
-        <h1 className="text-2xl font-bold text-slate-900">Admin dashboard</h1>
+        <h1 className="text-2xl font-bold text-[#1b1a17]">Admin dashboard</h1>
 
         <div className="grid sm:grid-cols-4 gap-4">
           <StatCard label="Students" value={analytics.totalStudents} />
@@ -137,7 +137,7 @@ export default function AdminPage() {
                   <XAxis dataKey="trackTitle" tick={{ fontSize: 12 }} />
                   <YAxis domain={[0, 100]} />
                   <Tooltip />
-                  <Bar dataKey="avgScore" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="avgScore" fill="#f2b441" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -148,7 +148,7 @@ export default function AdminPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Plus className="h-4 w-4 text-indigo-600" />
+                <Plus className="h-4 w-4 text-[#a3711a]" />
                 <CardTitle>Add interview track</CardTitle>
               </div>
               <CardDescription>Claude will generate questions from these details</CardDescription>
@@ -187,7 +187,7 @@ export default function AdminPage() {
                   <Label htmlFor="difficulty">Difficulty</Label>
                   <select
                     id="difficulty"
-                    className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                    className="flex h-10 w-full rounded-lg border border-[#d8d4c6] bg-white px-3 text-sm"
                     value={form.difficulty}
                     onChange={(e) =>
                       setForm({ ...form, difficulty: e.target.value as "EASY" | "MEDIUM" | "HARD" })
@@ -220,20 +220,20 @@ export default function AdminPage() {
             </CardHeader>
             <CardContent className="space-y-2">
               {analytics.recentSessions.length === 0 ? (
-                <p className="text-sm text-slate-500">No sessions yet.</p>
+                <p className="text-sm text-[#8a877e]">No sessions yet.</p>
               ) : (
                 analytics.recentSessions.map((s) => (
                   <div
                     key={s.id}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                    className="flex items-center justify-between rounded-lg border border-[#e6e2d4] px-3 py-2 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-slate-800">{s.user.name}</p>
-                      <p className="text-xs text-slate-500">{s.track.title}</p>
+                      <p className="font-medium text-[#2b2a25]">{s.user.name}</p>
+                      <p className="text-xs text-[#8a877e]">{s.track.title}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       {s.overallScore != null && (
-                        <span className="font-semibold text-indigo-600">
+                        <span className="font-semibold text-[#a3711a]">
                           {Math.round(s.overallScore)}
                         </span>
                       )}
@@ -256,8 +256,8 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
     <Card>
       <CardContent className="pt-6">
-        <p className="text-3xl font-bold text-slate-900">{value}</p>
-        <p className="text-sm text-slate-500 mt-1">{label}</p>
+        <p className="text-3xl font-bold text-[#1b1a17]">{value}</p>
+        <p className="text-sm text-[#8a877e] mt-1">{label}</p>
       </CardContent>
     </Card>
   );

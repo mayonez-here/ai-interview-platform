@@ -100,13 +100,13 @@ export default function SignupPage() {
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                 />
-                <p className="text-xs text-slate-400">At least 8 characters</p>
+                <p className="text-xs text-[#a19d90]">At least 8 characters</p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="role">I am a</Label>
                 <select
                   id="role"
-                  className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="flex h-10 w-full rounded-lg border border-[#d8d4c6] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b441]"
                   value={form.role}
                   onChange={(e) =>
                     setForm({ ...form, role: e.target.value as "STUDENT" | "ADMIN" })
@@ -120,9 +120,9 @@ export default function SignupPage() {
                 {loading ? "Creating account…" : "Sign up"}
               </Button>
             </form>
-            <p className="mt-4 text-sm text-center text-slate-500">
+            <p className="mt-4 text-sm text-center text-[#8a877e]">
               Already have an account?{" "}
-              <Link href="/login" className="text-indigo-600 hover:underline">
+              <Link href="/login" className="text-[#a3711a] hover:underline">
                 Log in
               </Link>
             </p>

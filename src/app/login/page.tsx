@@ -70,9 +70,9 @@ export default function LoginPage() {
                 {loading ? "Logging in…" : "Log in"}
               </Button>
             </form>
-            <p className="mt-4 text-sm text-center text-slate-500">
+            <p className="mt-4 text-sm text-center text-[#8a877e]">
               No account?{" "}
-              <Link href="/signup" className="text-indigo-600 hover:underline">
+              <Link href="/signup" className="text-[#a3711a] hover:underline">
                 Sign up
               </Link>
             </p>

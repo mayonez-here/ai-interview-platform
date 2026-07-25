@@ -1,26 +1,129 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
+/*
+  PrepAI design tokens — "Spotlight" identity.
+  Subject: stepping into the spotlight of a technical interview.
+  Palette: ink stage + warm amber spotlight + cool azure for secondary actions.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0c0e14;          /* stage background */
+  --ink-raised: #14171f;    /* raised surface on stage */
+  --ink-line: #262b38;       /* hairline on dark */
+  --paper: #f7f4ec;           /* warm house-light white */
+  --paper-dim: #b9b6ad;        /* muted warm grey on ink */
+  --spotlight: #f2b441;         /* amber spotlight accent */
+  --spotlight-dim: #7a5c22;      /* amber for dark-on-dark accents */
+  --azure: #6f8cff;               /* cool secondary accent */
+  --ember: #ef7d5c;                /* warm coral for alerts/low scores */
+  --sage: #7fbf8e;                  /* success green, desaturated */
+
+  --background: var(--paper);
+  --foreground: #1b1a17;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tight {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Stage / spotlight surfaces ---------- */
+.stage {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stage-spotlight {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(242, 180, 65, 0.22), transparent 65%),
+    radial-gradient(40% 40% at 85% 15%, rgba(111, 140, 255, 0.12), transparent 60%),
+    var(--ink);
+}
+
+.spotlight-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% -10%,
+    transparent 0deg,
+    rgba(242, 180, 65, 0.16) 18deg,
+    transparent 38deg
+  );
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-spotlight-gradient {
+  background: linear-gradient(100deg, var(--spotlight) 0%, #ffd98a 45%, var(--spotlight) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-on-ink {
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes beam-sweep {
+  0%, 100% { transform: rotate(-4deg); opacity: 0.7; }
+  50% { transform: rotate(4deg); opacity: 1; }
+}
+.animate-beam {
+  animation: beam-sweep 8s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 180, 65, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(242, 180, 65, 0); }
+}
+.live-dot {
+  animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-beam, .live-dot {
+    animation: none;
+  }
 }

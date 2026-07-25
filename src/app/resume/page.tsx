@@ -55,10 +55,10 @@ export default function ResumeReviewPage() {
       <Navbar />
       <main className="mx-auto w-full max-w-4xl px-4 py-10">
         <div className="flex items-center gap-2 mb-1">
-          <FileText className="h-5 w-5 text-indigo-600" />
-          <h1 className="text-2xl font-bold text-slate-900">AI Resume Review</h1>
+          <FileText className="h-5 w-5 text-[#a3711a]" />
+          <h1 className="text-2xl font-bold text-[#1b1a17]">AI Resume Review</h1>
         </div>
-        <p className="text-slate-500 mb-8">
+        <p className="text-[#8a877e] mb-8">
           Paste your resume text and get structured, specific feedback from Claude.
         </p>
 
@@ -110,32 +110,32 @@ export default function ResumeReviewPage() {
             <CardContent>
               {feedback ? (
                 <div className="space-y-5">
-                  <div className="text-center rounded-lg bg-indigo-50 py-4">
-                    <p className="text-3xl font-bold text-indigo-600">{feedback.atsScore}/100</p>
-                    <p className="text-sm text-slate-500">ATS readiness score</p>
+                  <div className="text-center rounded-lg bg-[#fbe8bf] py-4">
+                    <p className="text-3xl font-bold text-[#a3711a]">{feedback.atsScore}/100</p>
+                    <p className="text-sm text-[#8a877e]">ATS readiness score</p>
                   </div>
-                  <p className="text-sm text-slate-700">{feedback.summary}</p>
+                  <p className="text-sm text-[#4a4740]">{feedback.summary}</p>
                   <div>
-                    <h3 className="font-semibold text-emerald-700 mb-1.5 text-sm">Strengths</h3>
-                    <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
+                    <h3 className="font-semibold text-[#3f6b49] mb-1.5 text-sm">Strengths</h3>
+                    <ul className="space-y-1 text-sm text-[#6b6860] list-disc list-inside">
                       {feedback.strengths.map((s, i) => <li key={i}>{s}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-amber-700 mb-1.5 text-sm">Weaknesses</h3>
-                    <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
+                    <h3 className="font-semibold text-[#7a5c22] mb-1.5 text-sm">Weaknesses</h3>
+                    <ul className="space-y-1 text-sm text-[#6b6860] list-disc list-inside">
                       {feedback.weaknesses.map((s, i) => <li key={i}>{s}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-indigo-700 mb-1.5 text-sm">Suggestions</h3>
-                    <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
+                    <h3 className="font-semibold text-[#7a5c22] mb-1.5 text-sm">Suggestions</h3>
+                    <ul className="space-y-1 text-sm text-[#6b6860] list-disc list-inside">
                       {feedback.suggestions.map((s, i) => <li key={i}>{s}</li>)}
                     </ul>
                   </div>
                 </div>
               ) : (
-                <div className="h-64 flex items-center justify-center text-sm text-slate-400">
+                <div className="h-64 flex items-center justify-center text-sm text-[#a19d90]">
                   No feedback yet
                 </div>
               )}

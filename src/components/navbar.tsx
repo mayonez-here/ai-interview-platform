@@ -9,10 +9,10 @@ export function Navbar() {
   const { data: session, status } = useSession();
 
   return (
-    <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-40">
+    <header className="border-b border-[#e6e2d4] bg-[#f7f4ec]/90 backdrop-blur sticky top-0 z-40">
       <div className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-slate-900">
-          <Sparkles className="h-5 w-5 text-indigo-600" />
+        <Link href="/" className="flex items-center gap-2 font-display text-lg text-[#1b1a17]">
+          <Sparkles className="h-5 w-5 text-[#c98f1f]" />
           PrepAI
         </Link>
 
@@ -20,27 +20,27 @@ export function Navbar() {
           {status === "authenticated" ? (
             <>
               {session.user.role === "ADMIN" ? (
-                <Link href="/admin" className="text-slate-600 hover:text-slate-900">
+                <Link href="/admin" className="text-[#4a4740] hover:text-[#1b1a17]">
                   Admin
                 </Link>
               ) : (
                 <>
-                  <Link href="/dashboard" className="text-slate-600 hover:text-slate-900">
+                  <Link href="/dashboard" className="text-[#4a4740] hover:text-[#1b1a17]">
                     Dashboard
                   </Link>
-                  <Link href="/resume" className="text-slate-600 hover:text-slate-900">
+                  <Link href="/resume" className="text-[#4a4740] hover:text-[#1b1a17]">
                     Resume Review
                   </Link>
                 </>
               )}
-              <span className="text-slate-400">|</span>
-              <span className="text-slate-500">{session.user.name}</span>
+              <span className="text-[#d8d4c6]">|</span>
+              <span className="text-[#6b6860]">{session.user.name}</span>
               <Button variant="outline" size="sm" onClick={() => signOut({ callbackUrl: "/" })}>
                 Sign out
               </Button>
             </>
           ) : status === "loading" ? (
-            <div className="h-8 w-24 rounded bg-slate-100 animate-pulse" />
+            <div className="h-8 w-24 rounded bg-[#f0ede3] animate-pulse" />
           ) : (
             <>
               <Link href="/login">

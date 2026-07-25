@@ -120,7 +120,7 @@ export default function InterviewPage() {
       <div className="flex flex-col min-h-full">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#a3711a]" />
         </div>
       </div>
     );
@@ -134,48 +134,48 @@ export default function InterviewPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <PartyPopper className="h-5 w-5 text-indigo-600" />
+                <PartyPopper className="h-5 w-5 text-[#a3711a]" />
                 <CardTitle>{session.track.title} — Results</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="text-center">
-                <p className="text-5xl font-bold text-indigo-600">
+                <p className="text-5xl font-bold text-[#a3711a]">
                   {Math.round(session.overallScore ?? 0)}
-                  <span className="text-xl text-slate-400">/100</span>
+                  <span className="text-xl text-[#a19d90]">/100</span>
                 </p>
-                <p className="text-slate-500 mt-1">Overall score</p>
+                <p className="text-[#8a877e] mt-1">Overall score</p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <h3 className="font-semibold text-emerald-700 mb-2">Strengths</h3>
-                  <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
+                  <h3 className="font-semibold text-[#3f6b49] mb-2">Strengths</h3>
+                  <ul className="space-y-1 text-sm text-[#6b6860] list-disc list-inside">
                     {session.strengths?.map((s, i) => <li key={i}>{s}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-amber-700 mb-2">Areas to improve</h3>
-                  <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
+                  <h3 className="font-semibold text-[#7a5c22] mb-2">Areas to improve</h3>
+                  <ul className="space-y-1 text-sm text-[#6b6860] list-disc list-inside">
                     {session.improvements?.map((s, i) => <li key={i}>{s}</li>)}
                   </ul>
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-slate-200">
-                <h3 className="font-semibold text-slate-900">Question breakdown</h3>
+              <div className="space-y-4 pt-4 border-t border-[#e6e2d4]">
+                <h3 className="font-semibold text-[#1b1a17]">Question breakdown</h3>
                 {questions.map((q, i) => (
-                  <div key={q.id} className="rounded-lg border border-slate-200 p-4">
+                  <div key={q.id} className="rounded-lg border border-[#e6e2d4] p-4">
                     <div className="flex items-center justify-between">
                       <Badge variant="secondary">{q.type.replace("_", " ")}</Badge>
-                      <span className="text-sm font-semibold text-indigo-600">
+                      <span className="text-sm font-semibold text-[#a3711a]">
                         {q.answers[0]?.score != null ? Math.round(q.answers[0].score) : "—"}/100
                       </span>
                     </div>
-                    <p className="mt-2 text-sm font-medium text-slate-800">
+                    <p className="mt-2 text-sm font-medium text-[#2b2a25]">
                       {i + 1}. {q.prompt}
                     </p>
-                    <p className="mt-2 text-sm text-slate-600">{q.answers[0]?.feedback}</p>
+                    <p className="mt-2 text-sm text-[#6b6860]">{q.answers[0]?.feedback}</p>
                   </div>
                 ))}
               </div>
@@ -195,8 +195,8 @@ export default function InterviewPage() {
       <Navbar />
       <main className="mx-auto w-full max-w-3xl px-4 py-10">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-bold text-slate-900">{session.track.title}</h1>
-          <span className="text-sm text-slate-500">
+          <h1 className="text-xl font-bold text-[#1b1a17]">{session.track.title}</h1>
+          <span className="text-sm text-[#8a877e]">
             Question {activeIndex + 1} of {questions.length}
           </span>
         </div>
@@ -210,8 +210,8 @@ export default function InterviewPage() {
                 q.answers.length > 0
                   ? "bg-emerald-500"
                   : i === activeIndex
-                  ? "bg-indigo-500"
-                  : "bg-slate-200"
+                  ? "bg-[#fbe8bf]0"
+                  : "bg-[#e6e2d4]"
               }`}
             />
           ))}
@@ -230,19 +230,19 @@ export default function InterviewPage() {
             <CardContent>
               {activeQuestion.answers.length > 0 ? (
                 <div className="space-y-4">
-                  <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="rounded-lg bg-[#f7f4ec] p-4 text-sm text-[#4a4740] whitespace-pre-wrap">
                     {activeQuestion.answers[0].content}
                   </div>
-                  <div className="rounded-lg border border-indigo-100 bg-indigo-50 p-4">
+                  <div className="rounded-lg border border-[#f2b441]/30 bg-[#fbe8bf] p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="flex items-center gap-1.5 text-sm font-semibold text-indigo-700">
+                      <span className="flex items-center gap-1.5 text-sm font-semibold text-[#7a5c22]">
                         <CheckCircle2 className="h-4 w-4" /> AI Feedback
                       </span>
-                      <span className="text-sm font-bold text-indigo-700">
+                      <span className="text-sm font-bold text-[#7a5c22]">
                         {Math.round(activeQuestion.answers[0].score ?? 0)}/100
                       </span>
                     </div>
-                    <p className="text-sm text-slate-700">{activeQuestion.answers[0].feedback}</p>
+                    <p className="text-sm text-[#4a4740]">{activeQuestion.answers[0].feedback}</p>
                   </div>
                   {activeIndex < questions.length - 1 && (
                     <Button onClick={() => setActiveIndex(activeIndex + 1)} className="w-full">

@@ -98,7 +98,7 @@ export default function DashboardPage() {
       <div className="flex flex-col min-h-full">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#a3711a]" />
         </div>
       </div>
     );
@@ -109,13 +109,13 @@ export default function DashboardPage() {
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-4 py-10 space-y-12">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Interview tracks</h1>
-          <p className="text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-[#1b1a17]">Interview tracks</h1>
+          <p className="text-[#8a877e] mt-1">
             Pick a track — Claude will generate a fresh set of questions for you.
           </p>
 
           {tracks.length === 0 ? (
-            <p className="mt-6 text-sm text-slate-500">
+            <p className="mt-6 text-sm text-[#8a877e]">
               No tracks available yet. Ask an admin to create one.
             </p>
           ) : (
@@ -130,7 +130,7 @@ export default function DashboardPage() {
                     <CardDescription>{t.role}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <p className="text-sm text-slate-600">{t.description}</p>
+                    <p className="text-sm text-[#6b6860]">{t.description}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {t.skills.map((s) => (
                         <Badge key={s} variant="secondary">
@@ -161,26 +161,26 @@ export default function DashboardPage() {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-slate-900">Your sessions</h2>
+          <h2 className="text-xl font-semibold text-[#1b1a17]">Your sessions</h2>
           {mySessions.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">No sessions yet — start one above.</p>
+            <p className="mt-4 text-sm text-[#8a877e]">No sessions yet — start one above.</p>
           ) : (
             <div className="mt-4 space-y-2">
               {mySessions.map((s) => (
                 <button
                   key={s.id}
                   onClick={() => router.push(`/interview/${s.id}`)}
-                  className="w-full flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left hover:border-indigo-300 hover:shadow-sm transition"
+                  className="w-full flex items-center justify-between rounded-lg border border-[#e6e2d4] bg-white px-4 py-3 text-left hover:border-[#f2b441]/40 hover:shadow-sm transition"
                 >
                   <div>
-                    <p className="font-medium text-slate-900">{s.track.title}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-medium text-[#1b1a17]">{s.track.title}</p>
+                    <p className="text-xs text-[#8a877e]">
                       {new Date(s.startedAt).toLocaleString()}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
                     {s.overallScore != null && (
-                      <span className="text-sm font-semibold text-indigo-600">
+                      <span className="text-sm font-semibold text-[#a3711a]">
                         {Math.round(s.overallScore)}/100
                       </span>
                     )}

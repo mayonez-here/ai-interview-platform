@@ -17,6 +17,9 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
     "@auth/drizzle-adapter": "^1.11.3",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@hookform/resolvers": "^5.4.3",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
@@ -50,6 +53,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
     "jsdom": "^29.1.1",
+    "playwright": "^1.62.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.1",
     "typescript": "^5",
