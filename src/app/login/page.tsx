@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
 import { toast } from "sonner";
 import { Navbar } from "@/components/navbar";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,11 @@ export default function LoginPage() {
       return;
     }
     toast.success("Welcome back!");
-    router.push("/dashboard");
+
+    // Route by the account's real role so an admin never lands on the
+    // student dashboard first, even for a moment.
+    const session = await getSession();
+    router.push(session?.user.role === "ADMIN" ? "/admin" : "/dashboard");
     router.refresh();
   }
 

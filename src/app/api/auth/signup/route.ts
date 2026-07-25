@@ -5,11 +5,13 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
+// Public signup can only ever create STUDENT accounts. `role` is intentionally
+// not accepted from the client here — admin accounts are provisioned out of
+// band (seed script or by an existing admin), never self-assigned.
 const signupSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
   password: z.string().min(8).max(72),
-  role: z.enum(["STUDENT", "ADMIN"]).optional().default("STUDENT"),
 });
 
 export async function POST(req: Request) {
@@ -23,7 +25,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { name, email, password, role } = parsed.data;
+  const { name, email, password } = parsed.data;
 
   const [existing] = await db
     .select({ id: users.id })
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
 
   const [user] = await db
     .insert(users)
-    .values({ name, email, passwordHash, role })
+    .values({ name, email, passwordHash, role: "STUDENT" })
     .returning({ id: users.id, name: users.name, email: users.email });
 
   return NextResponse.json({ user }, { status: 201 });

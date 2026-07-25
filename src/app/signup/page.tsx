@@ -14,12 +14,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 export default function SignupPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "STUDENT" as "STUDENT" | "ADMIN",
-  });
+  // Public signup always creates a STUDENT account. Admin accounts are
+  // provisioned separately (seed script or directly by an existing admin)
+  // and can never be self-assigned through this form.
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -56,7 +54,7 @@ export default function SignupPage() {
     }
 
     toast.success("Account created!");
-    router.push(form.role === "ADMIN" ? "/admin" : "/dashboard");
+    router.push("/dashboard");
     router.refresh();
   }
 
@@ -101,20 +99,6 @@ export default function SignupPage() {
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                 />
                 <p className="text-xs text-[#a19d90]">At least 8 characters</p>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="role">I am a</Label>
-                <select
-                  id="role"
-                  className="flex h-10 w-full rounded-lg border border-[#d8d4c6] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b441]"
-                  value={form.role}
-                  onChange={(e) =>
-                    setForm({ ...form, role: e.target.value as "STUDENT" | "ADMIN" })
-                  }
-                >
-                  <option value="STUDENT">Student</option>
-                  <option value="ADMIN">Admin</option>
-                </select>
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? "Creating account…" : "Sign up"}
