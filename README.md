@@ -27,7 +27,7 @@ pipeline to Vercel.
 - View analytics: total students, total/completed sessions, average score,
   average score per track (bar chart), recent session activity
 
-### AI Features (all powered by the Anthropic API)
+### AI Features (all powered by the Gemini API)
 - Interview question generation, calibrated to role/skill/difficulty
 - Rubric-based answer evaluation
 - Behavioral & technical question generation
@@ -43,7 +43,7 @@ pipeline to Vercel.
 | Database   | PostgreSQL                                                |
 | ORM        | Drizzle ORM + Drizzle Kit (migrations)                     |
 | Auth       | NextAuth v5 (Credentials provider, JWT sessions)             |
-| AI         | Anthropic API (`@anthropic-ai/sdk`)                            |
+| AI         | Gemini API (`@google/genai`)                            |
 | Charts     | Recharts                                                          |
 | Validation | Zod                                                                 |
 | Testing    | Vitest + Testing Library                                              |
@@ -70,7 +70,7 @@ src/
   lib/
     auth.ts                   # NextAuth config
     ai.ts                       # AI prompt functions (question gen, evaluation, summary, resume)
-    anthropic.ts                 # Anthropic client wrapper + JSON-safe completion helper
+    gemini.ts                     # Gemini client wrapper + JSON-safe completion helper
 scripts/
   seed.ts                        # Seeds an admin user, a student user, and sample tracks
 drizzle/                         # Generated SQL migrations
@@ -94,7 +94,7 @@ drizzle/                         # Generated SQL migrations
 ### 1. Prerequisites
 - Node.js 20+
 - A PostgreSQL database (local, or a hosted instance — see below)
-- An [Anthropic API key](https://console.anthropic.com)
+- A [Gemini API key](https://aistudio.google.com/apikey) — free tier, no card required
 
 ### 2. Install dependencies
 ```bash
@@ -107,7 +107,7 @@ optional peer on a pre-release `valibot` version.
 ```bash
 cp .env.example .env
 ```
-Fill in `DATABASE_URL`, `ANTHROPIC_API_KEY`, and `AUTH_SECRET`
+Fill in `DATABASE_URL`, `GEMINI_API_KEY`, and `AUTH_SECRET`
 (generate with `openssl rand -base64 32`).
 
 ### 4. Set up the database
@@ -176,7 +176,7 @@ vercel link
 ```
 This creates a `.vercel` folder locally (already gitignored) and links the
 repo to a Vercel project. In the Vercel dashboard, also set the same
-environment variables (`DATABASE_URL`, `ANTHROPIC_API_KEY`, `AUTH_SECRET`,
+environment variables (`DATABASE_URL`, `GEMINI_API_KEY`, `AUTH_SECRET`,
 `NEXTAUTH_URL`) under **Project Settings → Environment Variables**.
 
 Once linked and secrets are set, every push to `main` that passes CI

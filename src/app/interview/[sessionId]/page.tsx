@@ -261,7 +261,7 @@ export default function InterviewPage() {
                   <Button onClick={submitAnswer} disabled={submitting} className="w-full">
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" /> Claude is evaluating…
+                        <Loader2 className="h-4 w-4 animate-spin" /> Gemini is evaluating…
                       </>
                     ) : (
                       "Submit answer"

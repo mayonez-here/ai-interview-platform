@@ -1,4 +1,4 @@
-import { generateJSON } from "./anthropic";
+import { generateJSON } from "./gemini";
 
 export type GeneratedQuestion = {
   type: "CODING" | "BEHAVIORAL" | "SYSTEM_DESIGN" | "CONCEPTUAL";

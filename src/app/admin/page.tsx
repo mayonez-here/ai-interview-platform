@@ -151,7 +151,7 @@ export default function AdminPage() {
                 <Plus className="h-4 w-4 text-[#a3711a]" />
                 <CardTitle>Add interview track</CardTitle>
               </div>
-              <CardDescription>Claude will generate questions from these details</CardDescription>
+              <CardDescription>Gemini will generate questions from these details</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={createTrack} className="space-y-3">

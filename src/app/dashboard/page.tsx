@@ -111,7 +111,7 @@ export default function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold text-[#1b1a17]">Interview tracks</h1>
           <p className="text-[#8a877e] mt-1">
-            Pick a track — Claude will generate a fresh set of questions for you.
+            Pick a track — Gemini will generate a fresh set of questions for you.
           </p>
 
           {tracks.length === 0 ? (

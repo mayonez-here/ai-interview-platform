@@ -7,7 +7,7 @@ const features = [
   {
     icon: Bot,
     title: "AI-generated questions",
-    desc: "Claude writes coding, behavioral, system design, and conceptual questions tailored to your target role and difficulty.",
+    desc: "Gemini writes coding, behavioral, system design, and conceptual questions tailored to your target role and difficulty.",
   },
   {
     icon: Target,
@@ -62,7 +62,7 @@ export default function Home() {
         <section className="relative z-10 mx-auto max-w-4xl px-4 pt-20 pb-28 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f2b441]/30 bg-[#f2b441]/10 text-[#f2b441] text-xs font-semibold tracking-wide px-3 py-1 mb-8">
             <span className="h-1.5 w-1.5 rounded-full bg-[#f2b441] live-dot" />
-            POWERED BY CLAUDE
+            POWERED BY GEMINI
           </span>
           <h1 className="font-display text-5xl sm:text-6xl leading-[1.05] text-[#f7f4ec]">
             Step into the spotlight
@@ -119,7 +119,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-[#e6e2d4] py-8 text-center text-sm text-[#8a877e]">
-        Built with Next.js, TypeScript, Drizzle ORM, PostgreSQL, NextAuth, and the Anthropic API.
+        Built with Next.js, TypeScript, Drizzle ORM, PostgreSQL, NextAuth, and the Gemini API.
       </footer>
     </div>
   );

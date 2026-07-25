@@ -59,7 +59,7 @@ export default function ResumeReviewPage() {
           <h1 className="text-2xl font-bold text-[#1b1a17]">AI Resume Review</h1>
         </div>
         <p className="text-[#8a877e] mb-8">
-          Paste your resume text and get structured, specific feedback from Claude.
+          Paste your resume text and get structured, specific feedback from Gemini.
         </p>
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -104,7 +104,7 @@ export default function ResumeReviewPage() {
             <CardHeader>
               <CardTitle>Feedback</CardTitle>
               <CardDescription>
-                {feedback ? "Here's what Claude found" : "Submit your resume to see feedback"}
+                {feedback ? "Here's what Gemini found" : "Submit your resume to see feedback"}
               </CardDescription>
             </CardHeader>
             <CardContent>

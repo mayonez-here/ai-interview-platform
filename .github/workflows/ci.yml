@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: "postgresql://user:password@localhost:5432/prepai"
-      ANTHROPIC_API_KEY: "sk-ant-ci-placeholder"
+      GEMINI_API_KEY: "ci-placeholder"
       AUTH_SECRET: "ci-placeholder-secret-must-be-32-bytes-min"
       NEXTAUTH_URL: "http://localhost:3000"
 
